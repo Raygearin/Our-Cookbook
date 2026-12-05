@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f0e6">
+  <meta name="description" content="Euer gemeinsames digitales Kochbuch.">
+  <title>Our Cookbook – Gemeinsam genießen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" data-page="home"><span class="brand-mark">oc</span><span>our <b>cookbook</b><small>GUT FOOD. GOOD MOOD.</small></span></a>
+      <div class="side-label">KOCHBUCH</div>
+      <nav class="main-nav">
+        <button class="nav-link active" data-page="home"><span>⌂</span> Übersicht</button>
+        <button class="nav-link" data-page="recipes"><span>▤</span> Alle Rezepte</button>
+        <button class="nav-link" data-page="pantry"><span>◉</span> Unser Vorrat</button>
+        <button class="nav-link" data-page="shopping"><span>☷</span> Einkaufsliste</button>
+        <button class="nav-link" data-page="favorites"><span>♡</span> Favoriten</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="shared-note"><span class="dot"></span><div><b>Gemeinsam kochen</b><small>Euer gemeinsames Kochbuch</small></div></div>
+        <button class="text-button" id="account-button">Anmelden / Konto</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="mobile-brand">our <b>cookbook</b></div>
+        <div class="topbar-right"><span class="sync-status" id="sync-status">Lokale Vorschau</span><button class="avatar" id="top-account" aria-label="Konto">♥</button></div>
+      </header>
+
+      <section class="page active" id="page-home">
+        <div class="hero">
+          <div class="hero-copy"><span class="eyebrow">EUER PLATZ AM TISCH</span><h1>Was kochen wir<br><em>heute Schönes?</em></h1><p>Gute Zutaten, Lieblingsrezepte und gemeinsam verbrachte Zeit. Alles an einem Ort.</p><button class="primary-button" data-page="pantry">Was haben wir da? <span>→</span></button></div>
+          <div class="hero-art"><div class="hero-circle"></div><div class="hero-caption">made with<br><b>a little love</b></div></div>
+        </div>
+        <div class="section-heading"><div><span class="eyebrow">INSPIRATION</span><h2>Ein guter Anfang</h2></div><button class="subtle-button" data-page="recipes">Alle Rezepte ansehen →</button></div>
+        <div class="recipe-grid" id="home-recipes"></div>
+        <div class="home-bottom"><div><span class="eyebrow">GEMEINSAM PLANEN</span><h2>Fehlt noch etwas?</h2><p>Haltet eure Einkaufsliste gemeinsam aktuell – damit beim Kochen alles da ist.</p><button class="outline-button" data-page="shopping">Zur Einkaufsliste →</button></div><div class="bottom-illustration">♡</div></div>
+      </section>
+
+      <section class="page" id="page-recipes">
+        <div class="page-intro"><span class="eyebrow">DIE REZEPTSAMMLUNG</span><h1>Alle <em>Rezepte.</em></h1><p>Bewährte Lieblinge und neue Ideen – gesammelt an einem Ort.</p></div>
+        <div class="toolbar"><input id="recipe-search" class="search-input" placeholder="Rezept oder Zutat suchen …"><select id="category-filter"><option value="">Alle Kategorien</option><option>Hauptgericht</option><option>Vegetarisch</option><option>Dessert</option><option>Backen</option><option>Snack</option></select><button class="primary-button" id="add-recipe">+ Rezept hinzufügen</button></div>
+        <div class="recipe-grid" id="all-recipes"></div>
+      </section>
+
+      <section class="page" id="page-pantry">
+        <div class="page-intro"><span class="eyebrow">WAS IST NOCH DA?</span><h1>Unser <em>Vorrat.</em></h1><p>Ein gemeinsamer Überblick. Was einer von euch abhakt, sehen beide.</p></div>
+        <div class="pantry-layout"><div class="panel pantry-panel"><div class="panel-heading"><div><h2>Zutaten zu Hause</h2><p>Wähle aus, was gerade verfügbar ist.</p></div><span class="count-pill" id="pantry-count">0 ausgewählt</span></div><div id="pantry-categories"></div><div class="add-inline"><input id="custom-ingredient" placeholder="Weitere Zutat hinzufügen …"><button class="primary-button" id="add-ingredient">Hinzufügen</button></div></div>
+        <div class="panel match-panel"><span class="eyebrow">PASSEND ZU EUREM VORRAT</span><h2>Das könnt ihr kochen</h2><p>Rezepte mit möglichst vielen vorhandenen Zutaten.</p><div id="recipe-matches"></div></div></div>
+      </section>
+
+      <section class="page" id="page-shopping">
+        <div class="page-intro"><span class="eyebrow">FÜR DEN NÄCHSTEN EINKAUF</span><h1>Unsere <em>Einkaufsliste.</em></h1><p>Gemeinsam sammeln, gemeinsam abhaken.</p></div>
+        <div class="panel shopping-panel"><div class="add-inline"><input id="shopping-input" placeholder="Was brauchen wir noch?"><button class="primary-button" id="add-shopping">+ Hinzufügen</button></div><div id="shopping-items"></div></div>
+      </section>
+
+      <section class="page" id="page-favorites">
+        <div class="page-intro"><span class="eyebrow">IMMER WIEDER GUT</span><h1>Unsere <em>Favoriten.</em></h1><p>Die Rezepte, die ihr besonders gerne mögt.</p></div><div class="recipe-grid" id="favorite-recipes"></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="recipe-dialog" class="modal"><form id="recipe-form" method="dialog"><div class="modal-head"><div><span class="eyebrow">NEU IN EURER SAMMLUNG</span><h2>Rezept hinzufügen</h2></div><button type="button" class="close-button" data-close="recipe-dialog">×</button></div><label>Rezeptname<input name="title" required placeholder="z. B. Cremige Zitronenpasta"></label><div class="form-row"><label>Kategorie<select name="category"><option>Hauptgericht</option><option>Vegetarisch</option><option>Dessert</option><option>Backen</option><option>Snack</option></select></label><label>Zubereitungszeit (Min.)<input name="time" type="number" min="1" value="30"></label></div><label>Zutaten <small>(durch Komma trennen)</small><textarea name="ingredients" required placeholder="Nudeln, Sahne, Zitrone, Parmesan"></textarea></label><label>Zubereitung<textarea name="instructions" placeholder="So wird's gemacht …"></textarea></label><button class="primary-button full-button" type="submit">Rezept speichern</button></form></dialog>
+
+  <dialog id="account-dialog" class="modal"><form id="account-form" method="dialog"><div class="modal-head"><div><span class="eyebrow">EUER GEMEINSAMES KOCHBUCH</span><h2>Konto & Verbindung</h2></div><button type="button" class="close-button" data-close="account-dialog">×</button></div><p class="modal-copy">Die Vorschau speichert Daten zunächst in diesem Browser. Für die gemeinsame Nutzung auf zwei Geräten muss Supabase eingerichtet werden. Die Anleitung liegt im Repository.</p><label>E-Mail<input type="email" placeholder="ihr@email.de"></label><label>Passwort<input type="password" placeholder="Mindestens 6 Zeichen"></label><button class="primary-button full-button" type="button" id="demo-account">Vorschau weiter nutzen</button></form></dialog>
+
+  <dialog id="detail-dialog" class="modal detail-modal"><div id="recipe-detail"></div><button class="outline-button full-button" data-close="detail-dialog">Schließen</button></dialog>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>
