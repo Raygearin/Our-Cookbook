@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="styles.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="config.js"></script>
-  <script defer src="app.js?v=pantry-20261205-1"></script>
+  <script defer src="app.js?v=recipe-status-20261207-1"></script>
 </head>
 <body>
   <div class="app-shell">
@@ -21,7 +21,7 @@
       <div class="side-label">KOCHBUCH</div>
       <nav class="main-nav">
         <button class="nav-link active" data-page="home"><span>⌂</span> Übersicht</button>
-        <button class="nav-link" data-page="recipes"><span>▤</span> Alle Rezepte</button>
+        <button class="nav-link" data-page="recipes"><span>▤</span> Alle Rezepte</button>\n        <button class="nav-link" data-page="collection"><span>♡</span> Ausprobieren & gekocht</button>
         <button class="nav-link" data-page="pantry"><span>◉</span> Unser Vorrat</button>
         <button class="nav-link" data-page="shopping"><span>☷</span> Einkaufsliste</button>
         <button class="nav-link" data-page="favorites"><span>♡</span> Favoriten</button>
@@ -54,7 +54,7 @@
         <div class="recipe-grid" id="all-recipes"></div>
       </section>
 
-      <section class="page" id="page-pantry">
+      <section class="page" id="page-collection"><div class="page-intro"><span class="eyebrow">EURE REZEPT-REISE</span><h1>Ausprobieren &amp; <em>gekocht.</em></h1><p>Sammelt Ideen für später und behaltet im Blick, was ihr schon gemeinsam gekocht habt.</p></div><div id="collection-sections"></div></section>\n\n      <section class="page" id="page-pantry">
         <div class="page-intro"><span class="eyebrow">WAS IST NOCH DA?</span><h1>Unser <em>Vorrat.</em></h1><p>Ein gemeinsamer Überblick. Was einer von euch abhakt, sehen beide.</p></div>
         <div class="pantry-layout"><div class="panel pantry-panel"><div class="panel-heading"><div><h2>Zutaten zu Hause</h2><p>Wähle aus, was gerade verfügbar ist.</p></div><span class="count-pill" id="pantry-count">0 ausgewählt</span></div><div id="pantry-categories"></div><div class="add-inline"><input id="custom-ingredient" placeholder="Weitere Zutat hinzufügen …"><button class="primary-button" id="add-ingredient">Hinzufügen</button></div></div>
         <div class="panel match-panel"><span class="eyebrow">PASSEND ZU EUREM VORRAT</span><h2>Das könnt ihr kochen</h2><p>Rezepte mit möglichst vielen vorhandenen Zutaten.</p><div id="recipe-matches"></div></div></div>
